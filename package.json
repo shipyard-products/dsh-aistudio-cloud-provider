@@ -34,12 +34,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ai-workspace-lab/dsh-aistudio-cloud-provider.git"
+    "url": "git+https://github.com/shipyard-products/dsh-aistudio-cloud-provider.git"
   },
   "bugs": {
-    "url": "https://github.com/ai-workspace-lab/dsh-aistudio-cloud-provider/issues"
+    "url": "https://github.com/shipyard-products/dsh-aistudio-cloud-provider/issues"
   },
-  "homepage": "https://github.com/ai-workspace-lab/dsh-aistudio-cloud-provider#readme",
+  "homepage": "https://github.com/shipyard-products/dsh-aistudio-cloud-provider",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
