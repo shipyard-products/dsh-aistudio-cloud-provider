@@ -1,6 +1,6 @@
 {
   "name": "@ai-workspace-lab/dsh-aistudio-cloud-provider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google AI Studio (Gemini API) cloud provider plugin for DeepSeek Harness (dsh) with matrix accounts and per-account quota management.",
   "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "type": "module",
@@ -27,8 +27,8 @@
     "LICENSE",
     "NOTICE",
     "LICENSE-MITNC-1.0",
-    "docs/screenshots/README.md",
-    "docs/dshmarket-entry.json"
+    "docs/dshmarket-entry.json",
+    "docs/screenshots/overview.png"
   ],
   "publishConfig": {
     "access": "public"

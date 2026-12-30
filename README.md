@@ -8,7 +8,9 @@ Connects DSH to the official Google AI Studio Gemini API with account pooling, q
 
 ## Showcase
 
-**NEED_SCREENSHOT** — see [the capture checklist](./docs/screenshots/README.md). Do not publish existing screenshots until they are reviewed for privacy and format.
+![Google AI Studio model selection](./docs/screenshots/overview.png)
+
+XWorkmate.app runtime · Desktop · isolated demo profile
 
 ## Features
 
