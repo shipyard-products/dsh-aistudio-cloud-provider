@@ -1,65 +1,57 @@
-# 📦 @ai-workspace-lab/dsh-aistudio-cloud-provider
+# @ai-workspace-lab/dsh-aistudio-cloud-provider
 
-Google AI Studio (Gemini API) cloud provider plugin for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (`dsh`), forked and adapted from `dsh-nvidia-cloud-provider` into an independent, compliant plugin.
+[English](./README.md) | [简体中文](./README.zh.md)
 
-It registers the **`google-aistudio`** provider route, connecting DeepSeek Harness to [aistudio.google.com](https://aistudio.google.com/) through the official Google Gemini OpenAI-compatible API (`https://generativelanguage.googleapis.com/v1beta/openai`).
+Connects DSH to the official Google AI Studio Gemini API with account pooling, quota controls, and model discovery.
+
+![XWorkmate v1.2.7](https://img.shields.io/badge/XWorkmate-v1.2.7-1455aa) ![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-1455aa) ![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087554) ![MITNC-1.0](https://img.shields.io/badge/Addendum-MITNC--1.0-875312) ![No-Anthropic](https://img.shields.io/badge/No--Anthropic-087554) ![Desktop / Cloud-Web](https://img.shields.io/badge/Desktop-Cloud--Web-485569)
+
+## Showcase
+
+![Google AI Studio model selection](./docs/screenshots/overview.png)
+
+XWorkmate.app runtime · Desktop · isolated demo profile
 
 ## Features
 
-- **Compliant Official API Integration**: Uses official Google AI Studio API keys (`AIza...`) from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) against `generativelanguage.googleapis.com` — no scraping, no session hijacking, no ToS bypass.
-- **Coexists Independently**: Isolated namespace (`/dsh-aistudio/*`, `llm-google-aistudio`, `google-aistudio`, `storages/dsh-aistudio`) coexists cleanly alongside `dsh-nvidia-cloud-provider` and `dsh-ollama-cloud-provider`.
-- **Account Matrix**: Pool multiple Google AI Studio API keys with per-account `enabled` toggles, `priority` ordering, `tier` labels (`free`, `tier1`, `tier2`, `tier3`, `custom`), sticky sessions, and model-to-account glob rules.
-- **Per-Account Quota Enforcement**: Configure independent `RPM`, `RPD`, `TPM`, `TPD`, and `monthlyUsd` caps per account (including the `default` account). Accounts reaching a local cap automatically rotate to the next eligible account in the matrix.
-- **Auto Model Discovery**: Discovers available Gemini & Gemma models from `generativelanguage.googleapis.com/v1beta/openai/models` with a curated Gemini 2.5 / 2.0 / 1.5 / Gemma 3 fallback catalog.
+- Calls Google's OpenAI-compatible AI Studio API; no scraping or session hijacking.
+- Supports account matrices, per-account quota caps, and model discovery.
+- Store credentials through DSH credentials or environment references; do not commit literal keys in configuration.
 
-## Quick Start
+## Installation
 
-### 1. Install
-
-```bash
-dsh plugin add github:ai-workspace-lab/dsh-aistudio-cloud-provider
+```sh
+dsh plugin add @ai-workspace-lab/dsh-aistudio-cloud-provider
 ```
 
-### 2. Configure
+In DSH Market (`dshmarket`), search for `@ai-workspace-lab/dsh-aistudio-cloud-provider`, review the publisher and compatibility details, then choose **Install** and enable it in the active profile.
 
-Add to your `cordis.patch.yml`:
+Minimal `cordis.patch.yml` example:
 
 ```yaml
-- id: llm-google-aistudio
-  name: "@ai-workspace-lab/dsh-aistudio-cloud-provider"
-  config:
-    apiKeyEnv: GEMINI_API_KEY
-    defaultAccountTier: free
-    defaultAccountQuota:
-      rpm: 15
-      rpd: 250
-      tpm: 250000
-    accounts:
-      - label: tier1-backup
-        apiKeyEnv: GEMINI_API_KEY_2
-        enabled: true
-        tier: tier1
-        priority: 1
-        quota:
-          rpm: 300
-          tpm: 1000000
-          monthlyUsd: 25
+- insert:
+    - id: llm-google-aistudio
+      name: "@ai-workspace-lab/dsh-aistudio-cloud-provider"
+      config:
+        apiKeyEnv: GEMINI_API_KEY
 ```
 
-### 3. Usage
+Keep credentials in the DSH credential service or the host environment. Do not commit secret values.
 
-1. Open DeepSeek Harness **Settings → Google AI Studio**.
-2. Paste your API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (starts with `AIza`).
-3. Configure your account matrix and per-account quotas (`RPM`, `RPD`, `TPM`, `TPD`, `Monthly $`).
-4. Select any Gemini or Gemma model (e.g., `gemini-2.5-pro`, `gemini-2.5-flash`) in the chat model picker.
+## Compatibility
 
-## License
+| Component | Target |
+| --- | --- |
+| DSH | 0.4.0-rc.1 |
+| XWorkmate | v1.2.7 |
+| Node.js | ≥22 |
+| Desktop | Local DSH host with credentials configured through the host credential service or environment. |
+| Cloud-Web | Requires host plugin routes and web client injection; live Cloud-Web validation pending. |
 
-[MIT](LICENSE)
+## License & Compliance
 
-## License
+The package's original works are licensed under Apache-2.0 with the supplemental `LicenseRef-MITNC-1.0` terms. The addendum is source-available and restricts use involving Claude; it is not OSI-approved open-source software. Preserve third-party notices and their separate terms. This project has no Anthropic SDK or required Anthropic model dependency.
 
-`MIT AND LicenseRef-MITNC-1.0`
+## About XWorkmate
 
-- Primary license: [MIT](LICENSE)
-- Supplemental addendum: [LICENSE-MITNC-1.0](LICENSE-MITNC-1.0) (NO CLAUDE License / `MITNC-1.0`, referencing <https://github.com/the-shop/mitnc>; applies to Shipyard Products original works and modifications only while preserving upstream/third-party notices).
+[XWorkmate](https://xworktech.com/products/xworkmate/) is the DeepSeek Harness distribution. This plugin targets **XWorkmate v1.2.7 · DSH 0.4.0-rc.1 · Apache-2.0 + MITNC-1.0 · No-Anthropic · Desktop / Cloud-Web**.

@@ -1,17 +1,42 @@
+@ai-workspace-lab/dsh-aistudio-cloud-provider
+
+Original AI Studio provider contributions are proposed under Apache-2.0 with the supplemental MITNC-1.0 terms (see LICENSE and LICENSE-MITNC-1.0).
+
+Historical base-project license attribution
+
+The base project at the start of this proposal carried the following MIT license and attribution. It is retained here as historical attribution while the proposed package license is recorded above.
+MIT License
+
+Copyright (c) 2026 dsh-opencode-provider contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Inherited notice from the NVIDIA-derived baseline
+
+The following attribution was present in this repository's earlier NOTICE. It records the provenance of reused plugin structure and related upstream notices; NVIDIA NIM API statements below do not describe this Google AI Studio provider.
+
 @ai-workspace-lab/dsh-nvidia-cloud-provider
 Copyright (c) 2026 ai-workspace-lab contributors
 
-This product is MIT-licensed (see LICENSE).
-
 Third-party references and upstream attribution:
 
-- Adapted for NVIDIA NIM (`build.nvidia.com` / `https://integrate.api.nvidia.com/v1`) from
-  `@goodandready/dsh-ollama-cloud-provider` (MIT, Copyright (c) 2026 GooDAnDReaDY), with isolated
-  provider IDs (`nvidia-nim`), routes (`/dsh-nvidia/*`), storage (`storages/dsh-nvidia`), and
-  settings namespace (`llm-nvidia-nim`) so both plugins coexist cleanly.
-- The plugin structure, cordis lifecycle wiring, HTTP route guards, request log, analytics reader,
-  quota runway and generic client widgets originated from `@goodandready/dsh-opencode-provider` (MIT).
+- The NVIDIA NIM plugin was adapted from `@goodandready/dsh-ollama-cloud-provider` (MIT, Copyright (c) 2026 GooDAnDReaDY), with isolated provider IDs (`nvidia-nim`), routes (`/dsh-nvidia/*`), storage (`storages/dsh-nvidia`), and settings namespace (`llm-nvidia-nim`).
+- Plugin structure, Cordis lifecycle wiring, HTTP route guards, request log, analytics reader, quota runway, and generic client widgets originated from `@goodandready/dsh-opencode-provider` (MIT).
 - DeepSeek Harness packages (`@deepseek-ai/*`) are host-owned peer dependencies and are not bundled.
-- NVIDIA NIM OpenAI-compatible API behavior was verified against live `integrate.api.nvidia.com/v1/models`
-  and `integrate.api.nvidia.com/v1/chat/completions` endpoints. NVIDIA and NVIDIA NIM are trademarks of
-  NVIDIA Corporation; this plugin is unofficial.
+- NVIDIA NIM API verification and trademark statements from the prior notice apply to that NVIDIA integration only, not this AI Studio provider.
