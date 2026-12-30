@@ -1,7 +1,7 @@
 @ai-workspace-lab/dsh-nvidia-cloud-provider
 Copyright (c) 2026 ai-workspace-lab contributors
 
-This product is MIT-licensed (see LICENSE).
+Original contributions in this product are licensed under Apache-2.0 with the supplemental MITNC-1.0 terms (see LICENSE and LICENSE-MITNC-1.0).
 
 Third-party references and upstream attribution:
 

@@ -2,7 +2,7 @@
   "name": "@ai-workspace-lab/dsh-aistudio-cloud-provider",
   "version": "0.1.0",
   "description": "Google AI Studio (Gemini API) cloud provider plugin for DeepSeek Harness (dsh) with matrix accounts and per-account quota management.",
-  "license": "MIT",
+  "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -26,8 +26,9 @@
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE",
-    "screenshots.json",
-    "media/visual-verification.png"
+    "LICENSE-MITNC-1.0",
+    "docs/screenshots/README.md",
+    "docs/dshmarket-entry.json"
   ],
   "publishConfig": {
     "access": "public"
@@ -87,10 +88,12 @@
     "deepseek-harness",
     "google-aistudio",
     "gemini",
-    "llm-provider"
+    "llm-provider",
+    "xworkmate",
+    "dshmarket"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
+    "@deepseek-ai/cordis": "^4.3.0",
     "@deepseek-ai/dsh-attachment": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-client-ui-renderer": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
@@ -103,8 +106,9 @@
     "@deepseek-ai/dsh-llm": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-settings": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
     "@deepseek-ai/dsh-web": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0",
-    "@deepseek-ai/schemastery": ">=3.18.4 <4.0.0",
-    "react": "^18.2.0"
+    "@deepseek-ai/schemastery": "^3.21.0",
+    "react": "^18.2.0",
+    "@deepseek-ai/dsh-error": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.3-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-rc.1 <0.5.0-0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.3.0",
@@ -129,7 +133,8 @@
     "react-dom": "18.3.1",
     "tsdown": "^0.22.2",
     "tsx": "^4.23.12",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1"
   },
   "overrides": {
     "zod": "^4.6.7"
